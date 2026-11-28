@@ -8,6 +8,8 @@ A collection of Lovelace cards for [Home Assistant](https://www.home-assistant.i
 
 I am no programmer. I am going to attempt a fork and use AI to change the Dutch to English
 
+Full credit goes to https://github.com/geertmeersman for the work here. I just used Gemini to cox me through. If you look this, use the buy me coffee link to buy Geertmeersman a coffee (not me, I did little)
+
 ## Cards
 
 | Card | Type | Description |
