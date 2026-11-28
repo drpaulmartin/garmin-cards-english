@@ -1,4 +1,4 @@
-# Garmin Cards
+# Garmin Cards English
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg?style=for-the-badge)](https://github.com/hacs/integration)
 [![maintainer](https://img.shields.io/badge/maintainer-Geert%20Meersman-green?style=for-the-badge&logo=github)](https://github.com/geertmeersman)
@@ -26,10 +26,10 @@ I am no programmer. I am going to attempt a fork and use AI to change the Dutch 
 
 ## Installation
 
-[![Open your Home Assistant instance and open this integration in the Home Assistant Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=geertmeersman&repository=garmin-cards&category=lovelace)
+[![Open your Home Assistant instance and open this integration in the Home Assistant Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=drpaulmartin&repository=garmin-cards-english&category=lovelace)
 
 1. Go to **Settings → Marketplace**
-2. Search for **Garmin Cards**
+2. Search for **Garmin Cards English**
 3. Click **Download**
 
 ## Configuration
