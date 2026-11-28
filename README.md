@@ -6,6 +6,8 @@
 
 A collection of Lovelace cards for [Home Assistant](https://www.home-assistant.io/) that display data from the [Garmin Connect integration](https://github.com/cyberjunky/home-assistant-garmin_connect).
 
+I am no programmer. I am going to attempt a fork and use AI to change the Dutch to English
+
 ## Cards
 
 | Card | Type | Description |
