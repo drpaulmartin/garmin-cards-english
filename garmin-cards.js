@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════════════════════
-// Garmin Cards — combined bundle
-const VERSION = "0.0.7";
-// Cards: activity, sleep, hrv, training, body, activity-summary
+// Garmin Cards (Eng) — combined bundle
+const VERSION = "0.0.7-eng";
+// Cards: activity, sleep, hrv, training, body, activity-summary, sensors
 // ═══════════════════════════════════════════════════════════════════════════════
 
 // ── HTML escape helper ───────────────────────────────────────────────────────
@@ -264,21 +264,21 @@ const EN_TRANSLATIONS = {
   no_data: 'No data available', no_route: 'No route data available',
   no_history: 'No history available', start: 'Start', end: 'End',
   of_goal: '% of goal',
-  activity: 'Activity', distance: 'Distance', duration: 'Duration',
+  activity: 'Activity (Eng)', distance: 'Distance', duration: 'Duration',
   speed: 'Speed', pace: 'Pace', calories: 'Calories',
   avg_hr: 'Avg HR', max_hr: 'Max HR', elevation_gain: 'Elevation gain',
   elevation_loss: 'Elevation loss', avg_power: 'Avg power', max_power: 'Max power',
   norm_power: 'Norm. power', hr_zones: 'Heart rate zones', power_zones: 'Power zones',
-  sleep_score: 'Sleep score', bedtime: 'Bedtime', wake_time: 'Wake time',
+  sleep_score: 'Sleep score (Eng)', bedtime: 'Bedtime', wake_time: 'Wake time',
   total: 'Total', sleep_stages: 'Sleep stages', deep_sleep: 'Deep sleep',
   light_sleep: 'Light sleep', rem_sleep: 'REM sleep', awake: 'Awake',
   vitals: 'Vitals', hrv: 'HRV', resting_hr: 'Resting HR',
-  spo2: 'SpO2', respiration: 'Respiration', body_battery: 'Body Battery',
-  hrv_status: 'HRV Status', baseline: 'Baseline', last_night: 'Last night',
+  spo2: 'SpO2', respiration: 'Respiration', body_battery: 'Body Battery (Eng)',
+  hrv_status: 'HRV Status (Eng)', baseline: 'Baseline', last_night: 'Last night',
   weekly_avg: 'Weekly avg', five_min_peak: '5-min peak',
   history: 'History', days: 'days',
   readiness: 'Readiness', morning: 'Morning', recovery_time: 'Recovery time',
-  training_readiness: 'Training readiness', vo2max: 'VO2max',
+  training_readiness: 'Training readiness (Eng)', vo2max: 'VO2max',
   running: 'Running', cycling: 'Cycling', lactate_threshold: 'Lactate threshold',
   training_status: 'Training status', endurance: 'Endurance',
   hill_score: 'Hill score', scores: 'Scores',
@@ -289,7 +289,7 @@ const EN_TRANSLATIONS = {
   muscle_mass: 'Muscle mass', bone_mass: 'Bone mass',
   fitness_age: 'Fitness age', achievable: 'Achievable',
   calendar_age: 'Calendar age', metabolic_age: 'Metabolic age',
-  steps: 'Steps', yesterday: 'yesterday', intensity_minutes: 'Intensity minutes',
+  steps: 'Steps (Eng)', yesterday: 'yesterday', intensity_minutes: 'Intensity minutes',
   moderate: 'Moderate', vigorous: 'Vigorous', active_calories: 'Active',
   bmr: 'BMR', total_calories: 'Total', active_time: 'Active', sedentary_time: 'Sedentary',
   entity_label: 'Garmin sensor (determines the account)',
@@ -305,7 +305,7 @@ const EN_TRANSLATIONS = {
   show_body_battery: 'Body battery', show_composition: 'Body composition',
   show_fitness_age: 'Fitness age', show_steps: 'Steps',
   show_intensity: 'Intensity minutes', show_calories: 'Calories & activity',
-  sensors_title: 'Sensors', sensors_only_low: 'Only low/critical battery',
+  sensors_title: 'Sensors (Eng)', sensors_only_low: 'Only low/critical battery',
   sensors_last_conn: 'Last connection', sensors_none: 'No sensors found',
   sensors_entity_label: 'Sensor entity',
 };
@@ -406,7 +406,7 @@ class GarminActivityCardEditor extends HTMLElement {
     this.shadowRoot.innerHTML = editorStyles() + `
       <div class="editor">
         <div><label>${t(this._hass,'entity_label')}</label><ha-selector id="entity"></ha-selector></div>
-        <div class="field"><label>${t(this._hass,'title_label')}</label><input id="title" type="text" value="${esc(v('title','Last Activity'))}" /></div>
+        <div class="field"><label>${t(this._hass,'title_label')}</label><input id="title" type="text" value="${esc(v('title','Last Activity (Eng)'))}" /></div>
         <div class="field"><label>${t(this._hass,'map_height_label')}</label><input id="map_height" type="text" value="${esc(v('map_height','300px'))}" /></div>
         <div class="field"><label>${t(this._hass,'color_label')}</label><input id="color" type="text" value="${esc(v('color','#2d5bff'))}" /></div>
         <div class="section-header">${t(this._hass,'sections')}</div>
@@ -444,7 +444,7 @@ class GarminActivityCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) throw new Error('entity is required');
-    this._config = { title:'Last Activity', map_height:'300px', color:'#2d5bff', weight:4,
+    this._config = { title:'Last Activity (Eng)', map_height:'300px', color:'#2d5bff', weight:4,
       show_map:true, show_stats:true, show_power:true, show_hr_zones:true, show_pwr_zones:true, ...config };
   }
 
@@ -480,7 +480,7 @@ class GarminActivityCard extends HTMLElement {
     const hass  = this._hass;
     const cfg   = this._config;
     const attrs = activityState?.attributes ?? {};
-    const activityName = activityState?.state || attrs.activityName || t(hass,'activity');
+    const activityName = activityState?.state || attrs.activityName || 'Activity';
     const activityType = attrs.activityType || '';
     const cycling      = isCycling(activityType);
     const color        = esc(cfg.color);
@@ -610,7 +610,7 @@ class GarminActivityCard extends HTMLElement {
 
   getCardSize() { return 8; }
   static getConfigElement() { return document.createElement('garmin-activity-card-editor'); }
-  static getStubConfig() { return {entity:'sensor.garmin_connect_last_activity',title:'Last Activity'}; }
+  static getStubConfig() { return {entity:'sensor.garmin_connect_last_activity',title:'Last Activity (Eng)'}; }
 }
 
 // ── Entity suggestion helper ─────────────────────────────────────────────────
@@ -654,7 +654,7 @@ customElements.define('garmin-activity-card-editor',GarminActivityCardEditor);
 if (!customElements.get('garmin-activity-card')) {
   customElements.define('garmin-activity-card',GarminActivityCard);
   window.customCards=window.customCards||[];
-  window.customCards.push({type:'garmin-activity-card',name:'Garmin Activity Card',description:'Last activity with route map, stats, power and HR/power zones',
+  window.customCards.push({type:'garmin-activity-card',name:'Garmin Activity Card (Eng)',description:'Last activity with route map, stats, power and HR/power zones',
     getEntitySuggestion:(hass,entityId)=>garminEntitySuggestion(hass,entityId,'garmin-activity-card','activity','last_activity')});
   console.info('%c GARMIN-ACTIVITY-CARD %c v'+VERSION+' ','background:#2d5bff;color:white;','');
 }
@@ -703,7 +703,7 @@ class GarminSleepCardEditor extends HTMLElement {
     this.shadowRoot.innerHTML = editorStyles() + `
       <div class="editor">
         <div><label>${t(this._hass,'entity_label')}</label><ha-selector id="entity"></ha-selector></div>
-        <div class="field"><label>${t(this._hass,'title_label')}</label><input id="title" type="text" value="${esc(v('title','Sleep'))}" /></div>
+        <div class="field"><label>${t(this._hass,'title_label')}</label><input id="title" type="text" value="${esc(v('title','Sleep (Eng)'))}" /></div>
         <div class="section-header">${t(this._hass,'sections')}</div>
         ${toggle('show_score',  t(this._hass,'show_score'))}
         ${toggle('show_stages', t(this._hass,'show_stages'))}
@@ -727,7 +727,7 @@ class GarminSleepCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) throw new Error('entity is required');
-    this._config={title:'Sleep',show_score:true,show_stages:true,show_vitals:true,...config};
+    this._config={title:'Sleep (Eng)',show_score:true,show_stages:true,show_vitals:true,...config};
   }
 
   set hass(hass) {
@@ -760,7 +760,7 @@ class GarminSleepCard extends HTMLElement {
 
     const scoreSection = cfg.show_score!==false ? `
       <div class="top">
-        ${score!=null?`<div class="score-ring" style="--score-color:${sleepScoreColor(score)}"><span class="score-val">${Math.round(score)}</span><span class="score-label">${t(hass,'sleep_score')}</span></div>`:''}
+        ${score!=null?`<div class="score-ring" style="--score-color:${sleepScoreColor(score)}"><span class="score-val">${Math.round(score)}</span><span class="score-label">Sleep Score</span></div>`:''}
         <div class="times">
           <div class="time-item"><ha-icon icon="mdi:weather-night"></ha-icon><span class="time-val">${fmtTime(bedtime)}</span><span class="time-label">${t(hass,'bedtime')}</span></div>
           <div class="time-item total"><ha-icon icon="mdi:sleep"></ha-icon><span class="time-val">${fmtMinutes(totalSleep)}</span><span class="time-label">${t(hass,'total')}</span></div>
@@ -824,14 +824,14 @@ class GarminSleepCard extends HTMLElement {
 
   getCardSize() { return 5; }
   static getConfigElement() { return document.createElement('garmin-sleep-card-editor'); }
-  static getStubConfig() { return {entity:'sensor.garmin_connect_sleep_score',title:'Sleep'}; }
+  static getStubConfig() { return {entity:'sensor.garmin_connect_sleep_score',title:'Sleep (Eng)'}; }
 }
 
 if (!customElements.get('garmin-sleep-card-editor')) customElements.define('garmin-sleep-card-editor',GarminSleepCardEditor);
 if (!customElements.get('garmin-sleep-card')) {
   customElements.define('garmin-sleep-card',GarminSleepCard);
   window.customCards=window.customCards||[];
-  window.customCards.push({type:'garmin-sleep-card',name:'Garmin Sleep Card',description:'Sleep score, stages, HRV, SpO2, respiration and body battery',
+  window.customCards.push({type:'garmin-sleep-card',name:'Garmin Sleep Card (Eng)',description:'Sleep score, stages, HRV, SpO2, respiration and body battery',
     getEntitySuggestion:(hass,entityId)=>garminEntitySuggestion(hass,entityId,'garmin-sleep-card','sleep_score','sleep_score')});
   console.info('%c GARMIN-SLEEP-CARD %c v'+VERSION+' ','background:#3a5fc8;color:white;','');
 }
@@ -870,7 +870,7 @@ class GarminHrvCardEditor extends HTMLElement {
     this.shadowRoot.innerHTML = editorStyles() + `
       <div class="editor">
         <div><label>${t(this._hass,'entity_label')}</label><ha-selector id="entity"></ha-selector></div>
-        <div class="field"><label>${t(this._hass,'title_label')}</label><input id="title" type="text" value="${esc(v('title','HRV'))}" /></div>
+        <div class="field"><label>${t(this._hass,'title_label')}</label><input id="title" type="text" value="${esc(v('title','HRV (Eng)'))}" /></div>
         <div class="field"><label>${t(this._hass,'history_days_label')}</label><input id="history_days" type="number" value="${esc(v('history_days',30))}" min="7" max="90" /></div>
         <div class="section-header">${t(this._hass,'sections')}</div>
         ${toggle('show_status',  t(this._hass,'show_status'))}
@@ -896,7 +896,7 @@ class GarminHrvCard extends HTMLElement {
 
   setConfig(config){
     if(!config.entity)throw new Error('entity is required');
-    this._config={title:'HRV',history_days:30,show_status:true,show_stats:true,show_history:true,...config};
+    this._config={title:'HRV (Eng)',history_days:30,show_status:true,show_stats:true,show_history:true,...config};
   }
 
   set hass(hass){
@@ -945,7 +945,7 @@ class GarminHrvCard extends HTMLElement {
 
     const statusSection = cfg.show_status!==false ? `
       <div class="top">
-        <div class="status-badge" style="--s-color:${sColor}"><span class="status-val">${esc(statusLabel)}</span><span class="status-sub">${t(hass,'hrv_status')}</span></div>
+        <div class="status-badge" style="--s-color:${sColor}"><span class="status-val">${esc(statusLabel)}</span><span class="status-sub">HRV Status</span></div>
         ${balancedLow!=null&&balancedUpper!=null?`<div class="baseline"><span class="baseline-label">${t(hass,'baseline')}</span><span class="baseline-range" style="color:${color}">${Math.round(balancedLow)}–${Math.round(balancedUpper)} ms</span>${lowUpper!=null?`<span class="baseline-low">min: ${Math.round(lowUpper)} ms</span>`:''}</div>`:''}
       </div>` : '';
 
@@ -990,14 +990,14 @@ class GarminHrvCard extends HTMLElement {
 
   getCardSize(){return 6;}
   static getConfigElement(){return document.createElement('garmin-hrv-card-editor');}
-  static getStubConfig(){return{entity:'sensor.garmin_connect_hrv_status',title:'HRV'};}
+  static getStubConfig(){return{entity:'sensor.garmin_connect_hrv_status',title:'HRV (Eng)'};}
 }
 
 if(!customElements.get('garmin-hrv-card-editor'))customElements.define('garmin-hrv-card-editor',GarminHrvCardEditor);
 if(!customElements.get('garmin-hrv-card')){
   customElements.define('garmin-hrv-card',GarminHrvCard);
   window.customCards=window.customCards||[];
-  window.customCards.push({type:'garmin-hrv-card',name:'Garmin HRV Card',description:'HRV status, baseline and history chart',
+  window.customCards.push({type:'garmin-hrv-card',name:'Garmin HRV Card (Eng)',description:'HRV status, baseline and history chart',
     getEntitySuggestion:(hass,entityId)=>garminEntitySuggestion(hass,entityId,'garmin-hrv-card','hrv_status','hrv_status')});
   console.info('%c GARMIN-HRV-CARD %c v'+VERSION+' ','background:#3a5fc8;color:white;','');
 }
@@ -1095,7 +1095,7 @@ class GarminTrainingCardEditor extends HTMLElement {
     this.shadowRoot.innerHTML = editorStyles() + `
       <div class="editor">
         <div><label>${t(this._hass,'entity_label')}</label><ha-selector id="entity"></ha-selector></div>
-        <div class="field"><label>${t(this._hass,'title_label')}</label><input id="title" type="text" value="${esc(v('title','Training'))}" /></div>
+        <div class="field"><label>${t(this._hass,'title_label')}</label><input id="title" type="text" value="${esc(v('title','Training (Eng)'))}" /></div>
         <div class="section-header">${t(this._hass,'sections')}</div>
         ${toggle('show_readiness', t(this._hass,'show_readiness'))}
         ${toggle('show_vo2max',    t(this._hass,'show_vo2max'))}
@@ -1119,7 +1119,7 @@ class GarminTrainingCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) throw new Error('entity is required');
-    this._config={title:'Training',show_readiness:true,show_vo2max:true,show_status:true,show_scores:true,...config};
+    this._config={title:'Training (Eng)',show_readiness:true,show_vo2max:true,show_status:true,show_scores:true,...config};
   }
 
   set hass(hass) {
@@ -1149,7 +1149,7 @@ class GarminTrainingCard extends HTMLElement {
     const lactateHR       = stateNum(hass, te(prefix,'lactate_hr'));
 
     const readinessSection = cfg.show_readiness !== false ? `
-      <div class="section-title">${t(hass,'training_readiness')}</div>
+      <div class="section-title">Training readiness</div>
       <div class="rings-row">
         ${scoreRing(readiness, 100, t(hass,'readiness'), scoreColor(readiness, 100))}
         ${scoreRing(morningReady, 100, t(hass,'morning'), scoreColor(morningReady, 100))}
@@ -1234,14 +1234,14 @@ class GarminTrainingCard extends HTMLElement {
 
   getCardSize() { return 6; }
   static getConfigElement() { return document.createElement('garmin-training-card-editor'); }
-  static getStubConfig() { return {entity:'sensor.garmin_connect_training_readiness',title:'Training'}; }
+  static getStubConfig() { return {entity:'sensor.garmin_connect_training_readiness',title:'Training (Eng)'}; }
 }
 
 if (!customElements.get('garmin-training-card-editor')) customElements.define('garmin-training-card-editor',GarminTrainingCardEditor);
 if (!customElements.get('garmin-training-card')) {
   customElements.define('garmin-training-card',GarminTrainingCard);
   window.customCards=window.customCards||[];
-  window.customCards.push({type:'garmin-training-card',name:'Garmin Training Card',description:'Training readiness, VO2max, training status and scores',
+  window.customCards.push({type:'garmin-training-card',name:'Garmin Training Card (Eng)',description:'Training readiness, VO2max, training status and scores',
     getEntitySuggestion:(hass,entityId)=>garminEntitySuggestion(hass,entityId,'garmin-training-card','training_readiness','training_readiness')});
   console.info('%c GARMIN-TRAINING-CARD %c v'+VERSION+' ','background:#2d5bff;color:white;','');
 }
@@ -1290,7 +1290,7 @@ class GarminBodyCardEditor extends HTMLElement {
     this.shadowRoot.innerHTML = editorStyles() + `
       <div class="editor">
         <div><label>${t(this._hass,'entity_label')}</label><ha-selector id="entity"></ha-selector></div>
-        <div class="field"><label>${t(this._hass,'title_label')}</label><input id="title" type="text" value="${esc(v('title','Body'))}" /></div>
+        <div class="field"><label>${t(this._hass,'title_label')}</label><input id="title" type="text" value="${esc(v('title','Body (Eng)'))}" /></div>
         <div class="field"><label>Body battery history (days)</label><input id="history_days" type="number" value="${esc(v('history_days',14))}" min="7" max="90" /></div>
         <div class="section-header">${t(this._hass,'sections')}</div>
         ${toggle('show_body_battery', t(this._hass,'show_body_battery'))}
@@ -1315,7 +1315,7 @@ class GarminBodyCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) throw new Error('entity is required');
-    this._config={title:'Body',history_days:14,show_body_battery:true,show_composition:true,show_fitness_age:true,...config};
+    this._config={title:'Body (Eng)',history_days:14,show_body_battery:true,show_composition:true,show_fitness_age:true,...config};
   }
 
   set hass(hass) {
@@ -1369,7 +1369,7 @@ class GarminBodyCard extends HTMLElement {
     const bbColor = batteryColor(bb);
 
     const bbSection = cfg.show_body_battery !== false ? `
-      <div class="section-title">${t(hass,'body_battery')}</div>
+      <div class="section-title">Body Battery</div>
       <div class="bb-top">
         <div class="bb-current">
           <ha-icon icon="${batteryIcon(bb)}" style="color:${bbColor};--mdc-icon-size:36px"></ha-icon>
@@ -1444,14 +1444,14 @@ class GarminBodyCard extends HTMLElement {
 
   getCardSize() { return 6; }
   static getConfigElement() { return document.createElement('garmin-body-card-editor'); }
-  static getStubConfig() { return {entity:'sensor.garmin_connect_body_battery',title:'Body'}; }
+  static getStubConfig() { return {entity:'sensor.garmin_connect_body_battery',title:'Body (Eng)'}; }
 }
 
 if (!customElements.get('garmin-body-card-editor')) customElements.define('garmin-body-card-editor',GarminBodyCardEditor);
 if (!customElements.get('garmin-body-card')) {
   customElements.define('garmin-body-card',GarminBodyCard);
   window.customCards=window.customCards||[];
-  window.customCards.push({type:'garmin-body-card',name:'Garmin Body Card',description:'Body battery history, body composition and fitness age',
+  window.customCards.push({type:'garmin-body-card',name:'Garmin Body Card (Eng)',description:'Body battery history, body composition and fitness age',
     getEntitySuggestion:(hass,entityId)=>garminEntitySuggestion(hass,entityId,'garmin-body-card','body_battery','body_battery')});
   console.info('%c GARMIN-BODY-CARD %c v'+VERSION+' ','background:#6bcb77;color:white;','');
 }
@@ -1496,7 +1496,7 @@ class GarminActivitySummaryCardEditor extends HTMLElement {
     this.shadowRoot.innerHTML = editorStyles() + `
       <div class="editor">
         <div><label>${t(this._hass,'entity_label')}</label><ha-selector id="entity"></ha-selector></div>
-        <div class="field"><label>${t(this._hass,'title_label')}</label><input id="title" type="text" value="${esc(v('title','Daily Activity'))}" /></div>
+        <div class="field"><label>${t(this._hass,'title_label')}</label><input id="title" type="text" value="${esc(v('title','Daily Activity (Eng)'))}" /></div>
         <div class="section-header">${t(this._hass,'sections')}</div>
         ${toggle('show_steps',     t(this._hass,'show_steps'))}
         ${toggle('show_intensity', t(this._hass,'show_intensity'))}
@@ -1519,7 +1519,7 @@ class GarminActivitySummaryCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) throw new Error('entity is required');
-    this._config={title:'Daily Activity',show_steps:true,show_intensity:true,show_calories:true,...config};
+    this._config={title:'Daily Activity (Eng)',show_steps:true,show_intensity:true,show_calories:true,...config};
   }
 
   set hass(hass) {
@@ -1551,7 +1551,7 @@ class GarminActivitySummaryCard extends HTMLElement {
     const stepColor = steps != null && stepGoal != null && steps >= stepGoal ? '#6bcb77' : 'var(--primary-color)';
 
     const stepsSection = cfg.show_steps !== false ? `
-      <div class="section-title">${t(hass,'steps')}</div>
+      <div class="section-title">Steps</div>
       <div class="steps-row">
         <div class="steps-main">
           <ha-icon icon="mdi:walk" style="color:${stepColor};--mdc-icon-size:28px"></ha-icon>
@@ -1630,14 +1630,14 @@ class GarminActivitySummaryCard extends HTMLElement {
 
   getCardSize() { return 5; }
   static getConfigElement() { return document.createElement('garmin-activity-summary-card-editor'); }
-  static getStubConfig() { return {entity:'sensor.garmin_connect_steps',title:'Daily Activity'}; }
+  static getStubConfig() { return {entity:'sensor.garmin_connect_steps',title:'Daily Activity (Eng)'}; }
 }
 
 if (!customElements.get('garmin-activity-summary-card-editor')) customElements.define('garmin-activity-summary-card-editor',GarminActivitySummaryCardEditor);
 if (!customElements.get('garmin-activity-summary-card')) {
   customElements.define('garmin-activity-summary-card',GarminActivitySummaryCard);
   window.customCards=window.customCards||[];
-  window.customCards.push({type:'garmin-activity-summary-card',name:'Garmin Activity Summary Card',description:'Steps, intensity minutes and calories',
+  window.customCards.push({type:'garmin-activity-summary-card',name:'Garmin Activity Summary Card (Eng)',description:'Steps, intensity minutes and calories',
     getEntitySuggestion:(hass,entityId)=>garminEntitySuggestion(hass,entityId,'garmin-activity-summary-card','steps','steps')});
   console.info('%c GARMIN-ACTIVITY-SUMMARY-CARD %c v'+VERSION+' ','background:#ffd166;color:#333;','');
 }
@@ -1785,14 +1785,14 @@ class GarminSensorsCard extends HTMLElement {
 
   getCardSize(){return 5;}
   static getConfigElement(){return document.createElement('garmin-sensors-card-editor');}
-  static getStubConfig(){return{entity:'sensor.garmin_connect_connected_sensors',title:'Sensors'};}
+  static getStubConfig(){return{entity:'sensor.garmin_connect_connected_sensors',title:'Sensors (Eng)'};}
 }
 
 if(!customElements.get('garmin-sensors-card-editor'))customElements.define('garmin-sensors-card-editor',GarminSensorsCardEditor);
 if(!customElements.get('garmin-sensors-card')){
   customElements.define('garmin-sensors-card',GarminSensorsCard);
   window.customCards=window.customCards||[];
-  window.customCards.push({type:'garmin-sensors-card',name:'Garmin Sensors Card',description:'Connected Garmin sensors with battery status',
+  window.customCards.push({type:'garmin-sensors-card',name:'Garmin Sensors Card (Eng)',description:'Connected Garmin sensors with battery status',
     getEntitySuggestion:(hass,entityId)=>garminEntitySuggestion(hass,entityId,'garmin-sensors-card','sensors_title','connected_sensors')});
   console.info('%c GARMIN-SENSORS-CARD %c v'+VERSION+' ','background:#3a5fc8;color:white;','');
 }
